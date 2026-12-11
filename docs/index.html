@@ -1,0 +1,275 @@
+<!doctype html>
+<!-- type: software · kind: software (developer tool)
+     deal: hero split, nav nav-centre, close close-word, footer footer-columns, rhythm surface-pairs, buttons solid, mark wordmark, grounds none
+     palette stone-blueprint (warm stone ground, blue accent: made for devtool), type geist, radius sharp
+     moments: word-highlight in #principle -->
+<html lang="en" data-type="software" data-radius="sharp" data-ground="sand" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>thrift: a token-saving skill for AI coding agents</title>
+<meta name="description" content="Five rules and three Python helpers that make Claude Code, Antigravity and Codex read less, print less and answer shorter. One synthetic 5,001-line log went from ~34.5k tokens to ~300.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="thrift: a token-saving skill for AI coding agents">
+<meta property="og:description" content="Read less, print less, write less. Five rules and three stdlib Python helpers for your coding agent.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#dfdedb">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
+  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
+  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
+  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/terminal-run/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<style>
+  .cmd { margin: 0; padding: var(--s-4) var(--s-5); background: var(--p-inv-bg); color: var(--p-inv-ink); font-family: var(--font-mono); font-size: 14px; line-height: 22px; overflow-x: auto; border-radius: var(--r-md); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .cmd .c { color: #cfcec9; }
+  .bars { padding: var(--s-6); display: grid; align-content: center; gap: var(--s-5); --p-h: 600px; }
+  .bars__row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 5rem; align-items: center; gap: var(--s-4); }
+  .bars__label { color: var(--ink); }
+  .bars__bar { display: block; height: 40px; width: var(--w); min-width: 3px; background: var(--ink); }
+  .bars__bar--acc { background: var(--accent); }
+  .bars__val { font-family: var(--font-mono); text-align: right; }
+  .bars__note { margin: 0; color: var(--ink); font-size: var(--t-small); }
+  .install { padding: var(--s-6); display: grid; align-content: center; gap: var(--s-3); --p-h: 600px; }
+  .install .cmd { font-size: 15px; line-height: 24px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .close__word { line-height: 1.05; padding-top: .05em; }
+  @media (max-width: 639px) { .bars__row { grid-template-columns: 6rem minmax(0, 1fr) 4rem; } }
+  .rules-fig { --p-h: 600px; }
+  #helpers .panel { --p-h: 340px; }
+  @media (min-width: 640px) and (max-width: 1023px) { .rules-fig { --p-h: 300px; } #helpers .panel { --p-h: 170px; } .bars, .install { --p-h: 420px; } }
+  #helpers .cmd { position: absolute; left: var(--s-4); right: var(--s-4); top: var(--s-4); }
+  #install .stack-4 > .cmd { white-space: pre; }
+  @media (max-width: 639px) { #helpers .panel { --p-h: 340px; } .rules-fig { --p-h: 280px; } #rules .rows small { display: none; } .bars { --p-h: 230px; padding: var(--s-4); } .install { --p-h: auto; padding: var(--s-4); } .install .cmd { font-size: 13px; line-height: 20px; } }
+  @media (max-width: 359px) { .rules-fig { --p-h: 200px; } .install .cmd { font-size: 11px; line-height: 17px; } #helpers .panel { --p-h: 250px; } .install .t-label { margin: 0; } }
+</style>
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top">thrift</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#rules">Rules</a></div>
+      <div class="nav__item"><a class="nav__link" href="#helpers">Helpers</a></div>
+      <div class="nav__item"><a class="nav__link" href="#savings">Savings</a></div>
+      <div class="nav__item"><a class="nav__link" href="#install">Install</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://github.com/YagizEfeYavuz/thrift">GitHub</a>
+      <a class="btn btn--primary" href="#install">Install thrift</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-6">
+          <h1 id="hero-h">A token-saving skill for AI coding agents</h1>
+          <p class="t-lead">Five rules and three Python helpers that make Claude Code, Antigravity and Codex read less, print less and answer shorter. One 5,001-line log shrank from ~34.5k tokens to ~300.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#install">Install thrift<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="https://github.com/YagizEfeYavuz/thrift">View on GitHub</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Rules</dt><dd>5</dd></div>
+            <div><dt>Helpers</dt><dd>3, stdlib Python</dd></div>
+            <div><dt>License</dt><dd>MIT</dd></div>
+          </dl>
+        </div>
+        <div class="hero-visual panel span-6 start-7">
+          <div class="stage"><div class="at-rise fit" style="--fit-max:520px;--ax:max(24px, 50% - 260px);--ay:48px;--ay-sm:16px" data-ui-loop>
+<div class="ui ui-panel ui-term" data-ui="terminal-run">
+  <div class="ui-term__head">
+    <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="ui-term__title">thrift</span>
+    <span class="ui-meta">zsh</span>
+    <span class="ui-spacer"></span>
+  </div>
+  <div class="ui-term__screen" data-term-screen>
+    <div class="ui-term__track" data-term-track>
+      <div class="ui-term__ln ui-term__cmd"><span class="ui-term__cwd">~/<span class="ui-term__up">proj/</span>app</span><span class="ui-term__sig">$</span><span class="ui-term__typed" data-term-cmd>./build 2&gt;&amp;1 | trim.py</span></div>
+      <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter><span class="ui-term__bar" style="--p:1"><i></i></span><span class="ui-term__count" data-term-count>5,001 of 5,001 lines</span></div>
+      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">head of the log</span><span class="ui-term__n">20 lines</span><span class="ui-term__t">kept</span></div>
+      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">error lines</span><span class="ui-term__n">1 line</span><span class="ui-term__t">kept</span></div>
+      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">tail of the log</span><span class="ui-term__n">20 lines</span><span class="ui-term__t">kept</span></div>
+      <div class="ui-term__ln ui-term__log" data-term-out data-term-step><svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg><span class="ui-term__path">repeated lines</span><span class="ui-term__n">4,960</span><span class="ui-term__t">merged</span></div>
+      <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">Before</span><span class="ui-term__val">~34,586 tokens</span></div>
+      <div class="ui-term__ln ui-term__sum" data-term-out><span class="ui-term__key">After</span><span class="ui-term__val">~301 tokens</span></div>
+      <div class="ui-term__ln ui-term__done" data-term-out data-term-done><span class="ui-term__ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5"/></svg></span><b>Done</b><span class="ui-term__dim">synthetic log</span></div>
+      <div class="ui-term__ln ui-term__cmd" data-term-next><span class="ui-term__cwd">~/<span class="ui-term__up">proj/</span>app</span><span class="ui-term__sig">$</span><span class="ui-term__typed"></span><i class="ui-term__caret" aria-hidden="true"></i></div>
+    </div>
+  </div>
+</div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="rules" aria-labelledby="rules-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-6 stack-4">
+          <div class="section-head"><h2 id="rules-h">Five rules. <span class="muted">Each stops a wasteful habit.</span></h2></div>
+          <ul class="rows">
+            <li><span class="rows__name">Read less<small>Search first, read line ranges, skip node_modules and lockfiles.</small></span></li>
+            <li><span class="rows__name">Print less<small>Pipe noisy commands through trim.py.</small></span></li>
+            <li><span class="rows__name">Write less<small>Lead with the answer and edit only what changed.</small></span></li>
+            <li><span class="rows__name">Delegate carefully<small>Subagents only for wide searches, never for file dumps.</small></span></li>
+            <li><span class="rows__name">Keep context small<small>Compact at task boundaries and keep notes in NOTES.md.</small></span></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7 panel rules-fig">
+          <div class="dg" data-dg-still data-diagram><script type="application/json">{"layout":"hub","alt":"thrift sits between your agent and its five rules: read less, print less, write less, delegate carefully, keep context small.","center":{"label":"thrift","icon":"ui:bot"},"spokes":[{"label":"Read less","icon":"ui:search"},{"label":"Print less","icon":"ui:terminal"},{"label":"Write less","icon":"ui:file-text"},{"label":"Delegate","icon":"ui:git-branch"},{"label":"Small context","icon":"ui:server"}]}</script></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="helpers" style="--hm: 2" aria-labelledby="helpers-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="helpers-h">Three helpers in <code>scripts/</code>. <span class="muted">Plain Python, no dependencies.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-4">
+            <h3>The trim helper</h3>
+            <p>trim.py keeps the head, the tail and every error line. It collapses repeats.</p>
+            <div class="panel"><pre class="ui cmd"><span class="c"># filter any command</span>
+cmd 2&gt;&amp;1 | python scripts/trim.py
+<span class="c"># -n head, -t tail</span>
+python scripts/trim.py -n 20 -t 20</pre></div>
+          </article>
+          <article class="card card--row card--open span-4">
+            <h3>The repomap helper</h3>
+            <p>repomap.py prints a compact tree with line counts and top-level symbols.</p>
+            <div class="panel"><pre class="ui cmd"><span class="c"># orient before opening files</span>
+python scripts/repomap.py .
+python scripts/repomap.py . --depth 3</pre></div>
+          </article>
+          <article class="card card--row card--open span-4">
+            <h3>The tokcount helper</h3>
+            <p>tokcount.py estimates tokens at four characters each, from files or stdin.</p>
+            <div class="panel"><pre class="ui cmd"><span class="c"># files, or a pipe</span>
+python scripts/tokcount.py notes.md
+cmd | python scripts/tokcount.py</pre></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="savings" aria-labelledby="savings-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-6 stack-4">
+          <div class="section-head"><h2 id="savings-h">Savings on a synthetic log. <span class="muted">Real projects will vary.</span></h2></div>
+          <ul class="rows">
+            <li><span class="rows__name">5,001-line build log<small>~34,586 tokens raw, ~301 after trim.py.</small></span><span class="rows__value">~99% saved</span></li>
+            <li><span class="rows__name">Orienting in a small repo<small>~822 tokens opening every script, ~80 with repomap.py.</small></span><span class="rows__value">~90% saved</span></li>
+            <li><span class="rows__name">The instruction rules<small>Read ranges, terse replies. Not measured here.</small></span><span class="rows__value">unmeasured</span></li>
+          </ul>
+        </div>
+        <div class="span-6 start-7 panel bars" role="img" aria-label="Bar chart: a 5,001-line log is about 34,586 tokens raw and about 301 tokens through trim.py.">
+          <div class="bars__row"><span class="bars__label">Raw log</span><span class="bars__bar" style="--w:100%"></span><span class="bars__val">~34,586</span></div>
+          <div class="bars__row"><span class="bars__label">With trim.py</span><span class="bars__bar bars__bar--acc" style="--w:0.87%"></span><span class="bars__val">~301</span></div>
+          <p class="bars__note">Tokens, estimated as chars/4 by tokcount.py. The log is synthetic and has one error line.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="principle" data-moment="word-highlight" aria-label="The limit">
+    <div class="wrap">
+      <p class="t-label">The limit</p>
+      <p class="mo-wh__text">Never trade correctness for brevity: if a shortcut risks a wrong answer, <strong>read more</strong>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-4">
+          <div class="section-head"><h2 id="install-h">Install thrift with npx. <span class="muted">Or from source.</span></h2></div>
+          <p class="t-lead">Built for Claude Code, Antigravity, Codex and Gemini CLI, and for anything that reads SKILL.md or AGENTS.md. Agent skill paths differ between releases, so check your agent's docs.</p>
+        </div>
+        <div class="span-6 start-7 panel install">
+          <p class="t-label">With npx</p>
+          <pre class="ui cmd">npx @yagizefeyavuz/thrift --claude
+<span class="c"># or --antigravity | --project | --agents-md</span></pre>
+          <p class="t-label">From source</p>
+          <pre class="ui cmd">git clone https://github.com/YagizEfeYavuz/thrift
+cd thrift
+./install.sh --claude
+<span class="c"># or --antigravity | --project | --agents-md</span></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Install thrift</h2><p class="t-lead">Free, MIT licensed, and the source is on GitHub.</p></div>
+        <a class="btn btn--primary" href="#install">Install thrift<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">thrift</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <p class="footer__lede">An agent skill that cuts token usage.</p>
+        </div>
+        <div class="span-4 footer__col"><h3>Page</h3><ul><li><a href="#rules">Rules</a></li><li><a href="#helpers">Helpers</a></li><li><a href="#savings">Savings</a></li><li><a href="#install">Install</a></li></ul></div>
+        <div class="span-4 footer__col"><h3>Project</h3><ul><li><a href="https://github.com/YagizEfeYavuz/thrift">GitHub</a></li><li><a href="https://github.com/YagizEfeYavuz/thrift/blob/master/examples/before-after.md">Measured example</a></li><li><a href="https://github.com/YagizEfeYavuz/thrift/blob/master/LICENSE">MIT license</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>&copy; 2026 thrift</span></div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>

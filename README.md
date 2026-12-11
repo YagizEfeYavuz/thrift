@@ -10,6 +10,8 @@ It teaches five habits: **read less, print less, write less, delegate carefully,
 | `repomap.py` | Compact repo tree with line counts and top-level symbols |
 | `tokcount.py` | Rough token estimate (chars/4) |
 
+Site: https://yagizefeyavuz.github.io/thrift/
+
 On a synthetic 5k-line log, `trim.py` cut ~34.5k tokens to ~300. See [examples/before-after.md](examples/before-after.md).
 
 ## Install
