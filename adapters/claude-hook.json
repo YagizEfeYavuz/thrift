@@ -1,0 +1,4 @@
+{
+  "_comment": "Optional. Merge into .claude/settings.json. Use the wrapper to trim long Bash output: prefix noisy commands with `| python ~/.claude/skills/thrift/scripts/trim.py`. A PostToolUse hook cannot rewrite output in all versions, so the reliable route is the SKILL.md rule.",
+  "permissions": { "allow": ["Bash(python ~/.claude/skills/thrift/scripts/*)"] }
+}
