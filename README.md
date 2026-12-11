@@ -23,28 +23,34 @@ On a synthetic 5k-line log, `trim.py` cut ~34.5k tokens to ~300. See [examples/b
 
 ## Install
 ```bash
-npx @yagizefeyavuz/thrift --claude   # or --antigravity | --project | --agents-md
+npx @yagizefeyavuz/thrift --claude       # Claude Code
+npx @yagizefeyavuz/thrift --antigravity  # Antigravity (App, CLI, IDE)
+npx @yagizefeyavuz/thrift --codex        # Codex
+npx @yagizefeyavuz/thrift --gemini       # Gemini CLI custom commands
+npx @yagizefeyavuz/thrift --project      # Antigravity workspace skills (./.agents/skills)
+npx @yagizefeyavuz/thrift --agents-md    # any agent that reads AGENTS.md
 ```
-Or from source:
-```bash
-git clone https://github.com/YagizEfeYavuz/thrift && cd thrift
-./install.sh --claude        # ~/.claude/skills/thrift
-./install.sh --antigravity   # ~/.gemini/antigravity/skills/thrift
-./install.sh --project       # ./.agent/skills/thrift
-./install.sh --agents-md     # append rules to ./AGENTS.md (Codex, others)
-```
-Verify the Antigravity/other-agent skill paths against your version's docs. Paths differ between releases.
+Or from source, same flags: `./install.sh --claude` (no Node needed). `--codex-prompts` also installs the legacy Codex prompts.
 
-## Slash commands
-The installer also adds three commands (Claude Code `commands/`, Antigravity workflows):
+## How each agent loads it
 
+| Agent | Skill location | Slash commands | Notes |
+|---|---|---|---|
+| **Claude Code** | `~/.claude/skills/<name>/SKILL.md` | A skill is also a command: `/thrift`, `/thrift-map`, `/thrift-count`. Old `commands/*.md` files still work | Skills are the recommended format, commands were merged into them |
+| **Codex** (OpenAI) | `~/.agents/skills/` (user), `.agents/skills/` (repo) | Skills are invoked explicitly or implicitly. Custom prompts (`~/.codex/prompts/*.md`, `/prompts:thrift`) are **deprecated** | Persistent rules: `~/.codex/AGENTS.md` |
+| **Antigravity** | `~/.gemini/config/skills/` (global), `.agents/skills/` (workspace; legacy `.agent/skills` still read) | In the CLI every skill becomes a slash command; the App accepts `/<skill-name>` | Rules: `GEMINI.md` or `AGENTS.md`. Skills share a 20,000-token budget, so keep them short |
+| **Gemini CLI** | no skills folder | TOML files in `~/.gemini/commands/` (`prompt`, `description`, `{{args}}`, `!{shell}`) | Replaced by Antigravity CLI for some account types as of June 2026 |
+
+Docs: [Claude Code skills](https://code.claude.com/docs/en/skills), [Codex customization](https://developers.openai.com/codex/concepts/customization), [Codex custom prompts](https://developers.openai.com/codex/custom-prompts), [Antigravity skills](https://antigravity.google/docs/skills/), [Antigravity rules](https://www.antigravity.google/docs/rules-workflows), [Gemini CLI custom commands](https://geminicli.com/docs/cli/custom-commands/).
+
+Antigravity "workflows" are not documented on the pages checked, so thrift does not install any. Paths can change between releases: check your version's docs if something does not load.
+
+## Commands
 | Command | What it does |
 |---|---|
 | `/thrift [lite\|standard\|max\|off\|status]` | Set the reply level for the session |
 | `/thrift-map [path]` | Compact repo map instead of opening files |
 | `/thrift-count <files>` | Rough token estimate (chars/4) |
-
-Antigravity's global workflows folder (`~/.gemini/antigravity/global_workflows`) is not verified against every release. If `/thrift` does not show up, use `./install.sh --project` and check your version's docs.
 
 ## Test
 ```bash

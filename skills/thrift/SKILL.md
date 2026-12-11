@@ -5,6 +5,8 @@ description: Cut token usage while working. Use on any coding task, especially l
 
 # thrift: spend fewer tokens
 
+If invoked with an argument (`/thrift lite|standard|max|off|status`), set the reply level to it for the rest of the session and confirm in one short line; `status` only reports the level.
+
 Apply these by default. Never trade correctness for brevity: if a shortcut risks a wrong answer, read more.
 
 ## 1. Read less

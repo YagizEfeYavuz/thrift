@@ -190,14 +190,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-p="p1">Claude Code</button>
     <button role="tab" aria-selected="false" data-p="p2">Antigravity</button>
-    <button role="tab" aria-selected="false" data-p="p3">Codex and others</button>
+    <button role="tab" aria-selected="false" data-p="p3">Codex</button>
+    <button role="tab" aria-selected="false" data-p="p5">Gemini CLI</button>
+    <button role="tab" aria-selected="false" data-p="p6">AGENTS.md</button>
     <button role="tab" aria-selected="false" data-p="p4">From source</button>
   </div>
-  <div class="panel" id="p1"><pre>npx @yagizefeyavuz/thrift --claude</pre><p>Installs to <span class="mono">~/.claude/skills/thrift</span>.</p></div>
-  <div class="panel" id="p2" hidden><pre>npx @yagizefeyavuz/thrift --antigravity</pre><p>Installs to <span class="mono">~/.gemini/antigravity/skills/thrift</span>. Use <span class="mono">--project</span> for <span class="mono">./.agent/skills/thrift</span>. Check the path against your Antigravity version.</p></div>
-  <div class="panel" id="p3" hidden><pre>npx @yagizefeyavuz/thrift --agents-md</pre><p>Appends the rules to <span class="mono">./AGENTS.md</span>, for agents that read that file.</p></div>
+  <div class="panel" id="p1"><pre>npx @yagizefeyavuz/thrift --claude</pre><p>Installs the skills to <span class="mono">~/.claude/skills</span>. In Claude Code a skill is also a slash command: <span class="mono">/thrift</span>, <span class="mono">/thrift-map</span>, <span class="mono">/thrift-count</span>.</p></div>
+  <div class="panel" id="p2" hidden><pre>npx @yagizefeyavuz/thrift --antigravity</pre><p>Installs to <span class="mono">~/.gemini/config/skills</span>. Use <span class="mono">--project</span> for <span class="mono">./.agents/skills</span>. The Antigravity CLI turns every skill into a slash command.</p></div>
+  <div class="panel" id="p3" hidden><pre>npx @yagizefeyavuz/thrift --codex</pre><p>Installs to <span class="mono">~/.agents/skills</span>. Add <span class="mono">--codex-prompts</span> for the legacy <span class="mono">/prompts:thrift</span> commands. OpenAI has deprecated custom prompts in favor of skills.</p></div>
+  <div class="panel" id="p5" hidden><pre>npx @yagizefeyavuz/thrift --gemini</pre><p>Installs TOML custom commands to <span class="mono">~/.gemini/commands</span>: <span class="mono">/thrift</span>, <span class="mono">/thrift-map</span>, <span class="mono">/thrift-count</span>.</p></div>
+  <div class="panel" id="p6" hidden><pre>npx @yagizefeyavuz/thrift --agents-md</pre><p>Appends the rules to <span class="mono">./AGENTS.md</span>, for any agent that reads that file.</p></div>
   <div class="panel" id="p4" hidden><pre>git clone https://github.com/YagizEfeYavuz/thrift
-cd thrift &amp;&amp; ./install.sh --claude</pre><p>Same targets as above: <span class="mono">--claude</span>, <span class="mono">--antigravity</span>, <span class="mono">--project</span>, <span class="mono">--agents-md</span>.</p></div>
+cd thrift &amp;&amp; ./install.sh --claude</pre><p>Same flags as above, no Node needed: <span class="mono">--claude</span>, <span class="mono">--antigravity</span>, <span class="mono">--project</span>, <span class="mono">--codex</span>, <span class="mono">--codex-prompts</span>, <span class="mono">--gemini</span>, <span class="mono">--agents-md</span>.</p></div>
 
   <h3 style="margin:44px 0 4px;font-size:1.25rem">Installing with npm, step by step</h3>
   <p class="lead" style="font-size:1rem">You need Node.js 18 or newer. The helper scripts need Python 3.</p>
@@ -209,12 +213,12 @@ cd thrift &amp;&amp; ./install.sh --claude</pre><p>Same targets as above: <span 
       <li><b>Start a new session</b>The agent loads the skill from its description the next time it starts.</li>
     </ol>
   </div>
-  <p class="lead" style="font-size:1rem;margin-top:28px">The installer also adds slash commands: <span class="mono">/thrift lite|standard|max|off</span>, <span class="mono">/thrift-map</span> and <span class="mono">/thrift-count</span>.</p>
+  <p class="lead" style="font-size:1rem;margin-top:28px">Slash commands: <span class="mono">/thrift lite|standard|max|off</span>, <span class="mono">/thrift-map</span> and <span class="mono">/thrift-count</span>.</p>
   <div class="more">
     <div><h4>Install globally</h4><pre>npm i -g @yagizefeyavuz/thrift
 thrift --claude</pre></div>
     <div><h4>Update</h4><pre>npx @yagizefeyavuz/thrift@latest --claude</pre></div>
-    <div><h4>Uninstall</h4><pre>rm -r ~/.claude/skills/thrift</pre></div>
+    <div><h4>Uninstall</h4><pre>rm -r ~/.claude/skills/thrift*</pre></div>
   </div>
 </div></section>
 </main>

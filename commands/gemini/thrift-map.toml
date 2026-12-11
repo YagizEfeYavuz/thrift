@@ -1,0 +1,6 @@
+description = "Compact repo map instead of opening files"
+prompt = """
+Repo map (use it to choose files, then read only line ranges):
+
+!{python ~/.gemini/thrift/scripts/repomap.py {{args}} --depth 3}
+"""

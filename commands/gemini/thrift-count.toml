@@ -1,0 +1,6 @@
+description = "Rough token estimate (chars/4) for files"
+prompt = """
+Token estimate (chars/4). Report per-file numbers and the total in one short line each:
+
+!{python ~/.gemini/thrift/scripts/tokcount.py {{args}}}
+"""

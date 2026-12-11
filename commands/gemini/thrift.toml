@@ -1,0 +1,7 @@
+description = "Set thrift terse reply level (lite, standard, max, off) or show status"
+prompt = """
+Set thrift's reply level for the rest of this session to: {{args}}
+
+lite: normal grammar without filler. standard: fragments (default). max: telegraphic. off: normal answers. Empty or status: only report the level.
+Keep error messages, code, commands, paths and numbers verbatim. Use full sentences for security warnings and destructive actions. Reply with one short line.
+"""

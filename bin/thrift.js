@@ -6,24 +6,37 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const home = os.homedir();
-const targets = {
-  '--claude': { skill: path.join(home, '.claude/skills/thrift'), cmds: ['claude', path.join(home, '.claude/commands')] },
-  '--antigravity': { skill: path.join(home, '.gemini/antigravity/skills/thrift'), cmds: ['antigravity', path.join(home, '.gemini/antigravity/global_workflows')] },
-  '--project': { skill: path.join(process.cwd(), '.agent/skills/thrift'), cmds: ['antigravity', path.join(process.cwd(), '.agent/workflows')] },
-};
-const flag = process.argv[2];
+const skillDirs = fs.readdirSync(path.join(root, 'skills'));
+const copy = (src, dest) => { fs.cpSync(src, dest, { recursive: true }); console.log(`  ${dest}`); };
+const skills = (dest) => { for (const d of skillDirs) copy(path.join(root, 'skills', d), path.join(dest, d)); };
 
-if (flag === '--agents-md') {
-  const snip = fs.readFileSync(path.join(root, 'adapters/AGENTS.md.snippet'), 'utf8');
-  fs.appendFileSync('AGENTS.md', snip);
-  console.log('Appended to ./AGENTS.md');
-} else if (targets[flag]) {
-  const t = targets[flag];
-  fs.cpSync(path.join(root, 'skills/thrift'), t.skill, { recursive: true });
-  console.log(`Installed thrift to ${t.skill}`);
-  fs.cpSync(path.join(root, 'commands', t.cmds[0]), t.cmds[1], { recursive: true });
-  console.log(`Installed commands to ${t.cmds[1]}: /thrift, /thrift-map, /thrift-count`);
+const targets = {
+  // Claude Code: each skill folder is also a slash command (/thrift, /thrift-map, /thrift-count)
+  '--claude': () => skills(path.join(home, '.claude/skills')),
+  // Antigravity (App, CLI, IDE): global skills folder
+  '--antigravity': () => skills(path.join(home, '.gemini/config/skills')),
+  // Antigravity workspace skills (.agents/skills; legacy .agent/skills is still read)
+  '--project': () => skills(path.join(process.cwd(), '.agents/skills')),
+  // Codex: user-wide skills folder
+  '--codex': () => skills(path.join(home, '.agents/skills')),
+  // Codex custom prompts (deprecated by OpenAI, still work): /prompts:thrift
+  '--codex-prompts': () => copy(path.join(root, 'commands/codex'), path.join(home, '.codex/prompts')),
+  // Gemini CLI custom commands (TOML) plus the scripts they call
+  '--gemini': () => {
+    copy(path.join(root, 'commands/gemini'), path.join(home, '.gemini/commands'));
+    copy(path.join(root, 'skills/thrift/scripts'), path.join(home, '.gemini/thrift/scripts'));
+  },
+  '--agents-md': () => {
+    fs.appendFileSync('AGENTS.md', fs.readFileSync(path.join(root, 'adapters/AGENTS.md.snippet'), 'utf8'));
+    console.log('  ./AGENTS.md (appended)');
+  },
+};
+
+const flag = process.argv[2];
+if (targets[flag]) {
+  console.log(`Installing thrift (${flag}):`);
+  targets[flag]();
 } else {
-  console.log('Usage: npx @yagizefeyavuz/thrift --claude | --antigravity | --project | --agents-md');
+  console.log(`Usage: npx @yagizefeyavuz/thrift <${Object.keys(targets).join(' | ')}>`);
   process.exit(flag ? 1 : 0);
 }
