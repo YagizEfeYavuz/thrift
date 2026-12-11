@@ -1,6 +1,6 @@
 {
   "name": "@yagizefeyavuz/thrift",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Agent skill that cuts token usage for Claude Code, Antigravity, Codex and more.",
   "type": "module",
   "license": "MIT",

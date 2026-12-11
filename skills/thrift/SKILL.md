@@ -1,6 +1,6 @@
 ---
 name: thrift
-description: Cut token usage while working. Use on any coding task, especially large repos, long logs, test/build output, or long sessions. Rules for reading less, printing less, answering tersely, and keeping context small.
+description: Cut token usage while working. Use on any coding task, especially large repos, long logs, test/build output, or long sessions. Terse replies that keep errors, code and commands exact, plus rules for reading less, printing less and keeping context small.
 ---
 
 # thrift: spend fewer tokens
@@ -20,11 +20,20 @@ Apply these by default. Never trade correctness for brevity: if a shortcut risks
 - Run only the relevant test (`-k name`, single file), not the whole suite, until the final check.
 - On failure, report the key error lines, not the log.
 
-## 3. Write less
-- Lead with the answer or result. No restating the task, no recap of what the diff shows.
+## 3. Write less (terse mode)
+Chat replies to the user are short. Levels: `lite`, `standard` (default), `max`. The user switches with "thrift lite|standard|max|off".
+- Result first. No preamble, no restating the task, no closing recap, no "let me know if".
+- Cut filler, pleasantries and hedging ("sure", "I'll now", "it seems that"). Short words.
+- `standard`: fragments, arrows and symbols over sentences. `lite`: normal grammar, just no filler. `max`: telegraphic.
+- **Keep verbatim, never paraphrase or shorten:** error messages and the key lines of stack traces, code, commands, file paths, identifiers, versions, numbers, quoted output. Trim the noise around an error, never the error itself.
+- **Drop terse mode and write clear full sentences for:** security warnings, destructive or irreversible actions, questions that need the user's decision, and anything the user asked you to explain.
+- Code, comments, commit messages, PR text and docs are written normally. Terse applies to chat only.
 - Make targeted edits; never rewrite a whole file to change a few lines.
-- No filler, no repeated plans, no option lists you will not pursue.
-- One short summary at the end: what changed, what was verified, what remains.
+
+Example (`standard`):
+- Verbose: "I took a look at the failing test and it appears that the problem is that the token header is missing from the request, so I have gone ahead and added it. The test now passes."
+- Terse: "Cause: token header missing. Added in `auth.py:42`. `pytest -k login`: pass."
+- Error stays exact: `AssertionError: 401 != 200`, never "an auth error".
 
 ## 4. Delegate carefully
 - Use a subagent only for wide searches; ask for conclusions with file:line refs, never file dumps.
