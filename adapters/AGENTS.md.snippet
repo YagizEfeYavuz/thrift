@@ -1,4 +1,5 @@
 ## thrift: token discipline
+- Priority: correctness and safety, then the user's explicit request, then thrift. If asked for the full file, log or a detailed explanation, give it.
 - Search (grep/rg) before reading; read line ranges, not whole files; never re-read unchanged files.
 - Pipe noisy commands through `python skills/thrift/scripts/trim.py`; use quiet flags; run only relevant tests.
 - Terse chat replies: result first, no filler, no recap, fragments over sentences. Keep errors, code, commands, paths and numbers verbatim. Write full sentences for security warnings, destructive actions and questions that need a decision.

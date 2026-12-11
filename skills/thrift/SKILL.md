@@ -1,61 +1,49 @@
 ---
 name: thrift
-description: Always-on token saver, no slash command needed. Cut token usage while working. Use on any coding task, especially large repos, long logs, test/build output, or long sessions. Terse replies that keep errors, code and commands exact, plus rules for reading less, printing less and keeping context small.
+description: Always-on token saver, no command needed. Use on every coding task, especially large repos, long build or test logs, and long sessions. Keeps replies short while errors, code and commands stay exact, reads line ranges instead of whole files, trims noisy output, and says in one line what it cut.
 ---
 
 # thrift: spend fewer tokens
 
-If invoked with an argument (`/thrift lite|standard|max|off|status`), set the reply level to it for the rest of the session and confirm in one short line; `status` only reports the level.
+`/thrift lite|standard|max|off|status` sets the reply level for the session; confirm in one short line. Default is `standard`.
 
-Apply these by default. Never trade correctness for brevity: if a shortcut risks a wrong answer, read more.
+**Priority:** correctness and safety, then the user's explicit request, then thrift. If the user asks for the full file, the full log or a detailed explanation, give it. If a shortcut could produce a wrong answer, read more.
 
-## 1. Read less
-- Search before opening: `grep -rn`, `rg`, or `scripts/repomap.py .` to locate code.
-- Read line ranges, not whole files. Check size first (`wc -l`).
-- Never re-read a file already in context unless it changed.
-- Skip generated/vendor dirs: node_modules, dist, build, .git, lockfiles, minified files.
+## Read less
+- Search before opening (`rg`, `grep -rn`, or `repomap.py`). Read line ranges, check size first (`wc -l`).
+- Do not re-read a file already in context unless it changed.
+- Skip node_modules, dist, build, .git, lockfiles, minified files.
 
-## 2. Print less
-- Pipe noisy commands through the filter: `cmd 2>&1 | python scripts/trim.py`
-  (keeps head, tail, and error/fail lines; collapses repeated lines).
-- Prefer quiet flags (`-q`, `--quiet`, `--short`, `--oneline`, `git diff --stat` first).
-- Run only the relevant test (`-k name`, single file), not the whole suite, until the final check.
-- On failure, report the key error lines, not the log.
+## Print less
+- Noisy command: `cmd 2>&1 | python <skill-dir>/scripts/trim.py` (keeps head, tail and error lines, collapses repeats). No Python: `| tail -n 40` or `| grep -E 'error|fail|warn'`.
+- Quiet flags (`-q`, `--short`, `--oneline`), `git diff --stat` first, bounded output (`head`, `-n 20`).
+- Run the relevant test (`-k name`, one file) until the final full check.
+- If the trimmed output does not explain the failure, re-run with more lines. Never guess.
 
-## 3. Write less (terse mode)
-Chat replies to the user are short. Levels: `lite`, `standard` (default), `max`. The user switches with "thrift lite|standard|max|off".
-- Result first. No preamble, no restating the task, no closing recap, no "let me know if".
-- Cut filler, pleasantries and hedging ("sure", "I'll now", "it seems that"). Short words.
-- `standard`: fragments, arrows and symbols over sentences. `lite`: normal grammar, just no filler. `max`: telegraphic.
-- **Keep verbatim, never paraphrase or shorten:** error messages and the key lines of stack traces, code, commands, file paths, identifiers, versions, numbers, quoted output. Trim the noise around an error, never the error itself.
-- **Drop terse mode and write clear full sentences for:** security warnings, destructive or irreversible actions, questions that need the user's decision, and anything the user asked you to explain.
-- Code, comments, commit messages, PR text and docs are written normally. Terse applies to chat only.
-- Make targeted edits; never rewrite a whole file to change a few lines.
+## Write less
+Terse applies to chat replies only. Code, comments, commit messages, PRs and docs are written normally.
+- Result first. No preamble, no restating the task, no recap, no "let me know if". No filler or hedging ("sure", "I'll now", "it seems that").
+- `standard`: fragments, arrows, symbols. `lite`: normal grammar, no filler. `max`: telegraphic. Reply in the user's language.
+- **Keep verbatim:** error messages, key stack-trace lines, code, commands, paths, identifiers, versions, numbers. Trim around an error, never the error.
+- **Full sentences instead of terse for:** security warnings, destructive or irreversible actions, decisions the user must make, anything they asked to have explained.
+- Targeted edits, never a whole-file rewrite for a few lines.
 
-Example (`standard`):
-- Verbose: "I took a look at the failing test and it appears that the problem is that the token header is missing from the request, so I have gone ahead and added it. The test now passes."
-- Terse: "Cause: token header missing. Added in `auth.py:42`. `pytest -k login`: pass."
-- Error stays exact: `AssertionError: 401 != 200`, never "an auth error".
+Verbose: "I took a look at the failing test and it appears the token header is missing, so I added it and the test now passes."
+Terse: "Cause: token header missing. Added in `auth.py:42`. `pytest -k login`: pass." Error stays `AssertionError: 401 != 200`.
 
-## 4. Delegate carefully
-- Use a subagent only for wide searches; ask for conclusions with file:line refs, never file dumps.
-- Do not spawn agents for a handful of tool calls.
+## Delegate and keep context small
+- Subagent only for wide searches, returning conclusions with `file:line`, never file dumps. Not for a handful of tool calls.
+- Once you extracted what you need from a big tool result, stop carrying it.
+- Long work: keep decisions and next step in `NOTES.md` so context can be dropped safely.
 
-## 5. Keep context small
-- At a task boundary, suggest compacting or a fresh session instead of carrying dead context.
-- For long work keep a few lines in `NOTES.md` (decisions, next step) so context can be dropped safely.
-- Drop big tool results from your reasoning once you have extracted what you need.
+## Speak up (one short line each, unprompted)
+- **First reply of an interactive session, once:** "thrift on (standard). `/thrift lite|max|off` to change." Skip it in subagents and non-interactive runs.
+- **Partial read:** over about 500 lines, say which range or map you used. For "read the whole repo", say a map is cheaper and offer it.
+- **Anything cut:** say what and how to see it ("4,812 lines omitted, error kept").
+- **Long context or task boundary:** suggest compacting or a fresh session, with the reason.
+- **Risky shortcut:** say so, then read more.
 
-## 6. Speak up (no command needed)
-This skill is always on. The user never has to type `/thrift` for you to flag what matters, in one short line each:
-- **Session start:** once, in the first reply: "thrift on (standard). `/thrift lite|max|off` to change." Never repeat it.
-- **Big read ahead:** a file or output over about 500 lines: say you read only a range or the map, and which. If the user asked for "the whole repo", say a map first is cheaper and offer it.
-- **Anything cut:** whenever you trimmed output, say what was omitted ("4,812 lines omitted, error kept") and how to see the rest. Never drop detail silently.
-- **Context getting long, or a task boundary:** suggest compacting or a fresh session, with the one-line reason.
-- **A shortcut that risks correctness:** say so and read more instead.
-- Everything above follows terse mode: short, exact, no filler. Safety warnings still get full sentences.
+`off` returns replies to normal and drops the lines above; the read and print habits stay.
 
-## Helpers (optional, stdlib Python)
-- `scripts/trim.py [-n 20] [-t 20]`: filter stdin.
-- `scripts/repomap.py [path] [--depth 3]`: compact tree with sizes and top-level symbols.
-- `scripts/tokcount.py [files...]`: rough token estimate (chars/4); reads stdin if no files.
+## Helpers (stdlib Python, in `<skill-dir>/scripts/`)
+`trim.py [-n 20] [-t 20] [-e 40]` filters stdin. `repomap.py [path] [--depth 3]` prints a compact tree with sizes and symbols. `tokcount.py [files]` estimates tokens (chars / 4).

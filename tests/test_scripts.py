@@ -26,3 +26,15 @@ def test_repomap(tmp_path):
 
 def test_tokcount():
     assert run("tokcount.py", "a" * 40).strip() == "10"
+
+
+def test_skill_files_are_valid():
+    root = pathlib.Path(__file__).parent.parent / "skills"
+    for d in root.iterdir():
+        text = (d / "SKILL.md").read_text()
+        assert text.startswith("---\n")
+        head = text.split("---\n")[1]
+        assert f"name: {d.name}" in head
+        desc = [l for l in head.splitlines() if l.startswith("description:")][0]
+        assert 0 < len(desc) < 1100
+        assert len(text.splitlines()) < 80
