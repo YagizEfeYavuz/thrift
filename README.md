@@ -32,6 +32,9 @@ npx @yagizefeyavuz/thrift --agents-md    # any agent that reads AGENTS.md
 ```
 Or from source, same flags: `./install.sh --claude` (no Node needed). `--codex-prompts` also installs the legacy Codex prompts.
 
+## Always on
+No command needed. The skill loads from its description and tells you what matters in one short line: that it is on (once), when it read only part of a file, what a trim omitted, and when to compact or start fresh. `/thrift` only changes the level.
+
 ## How each agent loads it
 
 | Agent | Skill location | Slash commands | Notes |

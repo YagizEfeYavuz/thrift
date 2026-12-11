@@ -1,6 +1,6 @@
 ---
 name: thrift
-description: Cut token usage while working. Use on any coding task, especially large repos, long logs, test/build output, or long sessions. Terse replies that keep errors, code and commands exact, plus rules for reading less, printing less and keeping context small.
+description: Always-on token saver, no slash command needed. Cut token usage while working. Use on any coding task, especially large repos, long logs, test/build output, or long sessions. Terse replies that keep errors, code and commands exact, plus rules for reading less, printing less and keeping context small.
 ---
 
 # thrift: spend fewer tokens
@@ -45,6 +45,15 @@ Example (`standard`):
 - At a task boundary, suggest compacting or a fresh session instead of carrying dead context.
 - For long work keep a few lines in `NOTES.md` (decisions, next step) so context can be dropped safely.
 - Drop big tool results from your reasoning once you have extracted what you need.
+
+## 6. Speak up (no command needed)
+This skill is always on. The user never has to type `/thrift` for you to flag what matters, in one short line each:
+- **Session start:** once, in the first reply: "thrift on (standard). `/thrift lite|max|off` to change." Never repeat it.
+- **Big read ahead:** a file or output over about 500 lines: say you read only a range or the map, and which. If the user asked for "the whole repo", say a map first is cheaper and offer it.
+- **Anything cut:** whenever you trimmed output, say what was omitted ("4,812 lines omitted, error kept") and how to see the rest. Never drop detail silently.
+- **Context getting long, or a task boundary:** suggest compacting or a fresh session, with the one-line reason.
+- **A shortcut that risks correctness:** say so and read more instead.
+- Everything above follows terse mode: short, exact, no filler. Safety warnings still get full sentences.
 
 ## Helpers (optional, stdlib Python)
 - `scripts/trim.py [-n 20] [-t 20]`: filter stdin.
