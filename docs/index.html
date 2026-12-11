@@ -96,7 +96,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:820px){
  nav ul{display:none}
- .grid,.helpers,.demo,.demo.even,.steps,.more,.herogrid{grid-template-columns:1fr}
+ .grid,.helpers,.demo,.demo.even,.steps,.more,.herogrid{grid-template-columns:1fr!important}
  .save{grid-template-columns:1fr;padding:24px;gap:22px}
  section{padding:44px 0}.hero{padding:48px 0 28px}
 }
@@ -106,7 +106,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top">thrift</a>
-  <ul><li><a href="#rules">Rules</a></li><li><a href="#helpers">Helpers</a></li><li><a href="#savings">Savings</a></li><li><a href="#install">Install</a></li></ul>
+  <ul><li><a href="#start">Start</a></li><li><a href="#install">Install</a></li><li><a href="#rules">Rules</a></li><li><a href="#helpers">Helpers</a></li><li><a href="#savings">Savings</a></li></ul>
   <a class="btn" href="https://github.com/YagizEfeYavuz/thrift">GitHub</a>
 </div></nav>
 
@@ -122,68 +122,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   <p class="agents"><b>Works with</b> Claude Code, Antigravity, Codex, Gemini CLI, and any agent that reads <span class="mono">SKILL.md</span> or <span class="mono">AGENTS.md</span>.</p>
 </div><div class="heroterm"><div class="term" data-term="trim" style="--th:250px"><div class="bar2"><i></i><i></i><i></i><span>trim.py on a 5,001-line log</span><button type="button" data-replay>Replay</button></div><pre></pre></div><p class="cap">Measured on a sample log, tokens estimated as characters / 4.</p></div></div></section>
 
-<section id="demo" style="padding-top:24px"><div class="wrap">
-  <div class="eyebrow">See it work</div>
-  <h2>What an agent does differently</h2>
-  <p class="lead">Left: a simulated coding-agent session with thrift loaded. Right: a repo map instead of opening files.</p>
-  <p style="margin:24px 0 8px"><img src="demo-compare.gif" alt="Simulated Claude Code session, without thrift versus with thrift" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line)" loading="lazy"></p>
-  <p class="cap" style="margin:0 0 8px">Simulated session on synthetic data. Tokens estimated as characters / 4.</p>
-  <div class="demo">
-    <div>
-      <div class="term" data-term="session" style="--th:290px"><div class="bar2"><i></i><i></i><i></i><span>agent session (simulated)</span><button type="button" data-replay>Replay</button></div><div class="cc"><svg class="crab" viewBox="0 0 11 7" width="44" height="28" shape-rendering="crispEdges" aria-hidden="true" fill="#d97757"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/></svg><div><b>Claude Code</b><br>Sonnet 5.5<br>~/project</div></div><pre></pre></div>
-      <p class="cap">Illustrative only: the commands and file names are made up to show the habits the skill teaches.</p>
-    </div>
-    <div>
-      <div class="term" data-term="map" style="--th:290px"><div class="bar2"><i></i><i></i><i></i><span>repomap.py</span><button type="button" data-replay>Replay</button></div><pre></pre></div>
-      <p class="cap">Real output of <span class="mono">repomap.py</span> on this repo's <span class="mono">skills</span> folder: 33 tokens, against 1,372 to open all four files.</p>
-    </div>
-  </div>
-  <h3 style="margin:44px 0 4px;font-size:1.25rem">Shorter replies, exact errors</h3>
-  <p class="lead" style="font-size:1rem">Terse mode cuts the chatter. It never touches error messages, code, commands, paths or numbers.</p>
-  <div class="demo even">
-    <div><div class="term" data-term="verbose" style="--th:200px"><div class="bar2"><i></i><i></i><i></i><span>without thrift</span><button type="button" data-replay>Replay</button></div><pre></pre></div></div>
-    <div><div class="term" data-term="terse" style="--th:200px"><div class="bar2"><i></i><i></i><i></i><span>with thrift (standard)</span><button type="button" data-replay>Replay</button></div><pre></pre></div></div>
-  </div>
-  <p class="cap">One simulated example: about 44 tokens against about 19 (estimated as characters / 4). Safety warnings and destructive actions always get full sentences.</p>
-</div></section>
 
-<section id="savings" style="padding-top:24px"><div class="wrap">
-  <div class="save">
-    <div>
-      <div class="eyebrow">Measured on a sample log</div>
-      <div class="num">34,586 → 301</div>
-      <p class="lead" style="margin-top:10px;font-size:1rem">tokens for a 5,001-line build log with one error line, passed through <span class="mono">trim.py</span>.</p>
-    </div>
-    <div class="bar" aria-label="Token comparison">
-      <p>Raw log</p><div class="raw"></div>
-      <p>With trim.py (the error line is kept)</p><div class="cut"></div>
-      <p class="note">Synthetic input, token counts are estimates (characters / 4). Real projects vary. The reading and writing rules are not measured here.</p>
-    </div>
-  </div>
-</div></section>
+<section id="start" style="padding-top:24px"><div class="wrap">
+  <div class="eyebrow">Start here</div>
+  <h2>Same task, a fraction of the context</h2>
+  <p class="lead">Two simulated Claude Code sessions run the same job: fix a failing login test. The left one reads the whole file and swallows the full test log. The right one has thrift loaded.</p>
+  <p style="margin:22px 0 6px"><img src="demo-compare.gif" alt="Simulated Claude Code session, without thrift versus with thrift" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line)" loading="lazy"></p>
+  <p class="cap" style="margin:0 0 14px">Simulated session on synthetic data (a 1,200-line file and a 5,001-line log). Tokens estimated as characters / 4.</p>
+  <p style="max-width:70ch;color:var(--mute)">The difference is not magic. The agent on the right searched before it read, read 31 lines instead of 1,200, ran only the relevant test through <span class="mono">trim.py</span> so the error line survived and the other 4,812 lines did not, and answered in one line. Every one of those habits is a rule in the skill.</p>
 
-<section id="rules"><div class="wrap">
-  <div class="eyebrow">The skill</div>
-  <h2>Five rules, each stops a wasteful habit</h2>
-  <p class="lead">The whole skill is one short <span class="mono">SKILL.md</span>, so it costs few tokens itself.</p>
-  <div class="grid">
-    <div class="card"><div class="n">01</div><h3>Read less</h3><p>Search first, read line ranges instead of whole files, never re-read what is in context, skip <span class="mono">node_modules</span> and lockfiles.</p></div>
-    <div class="card"><div class="n">02</div><h3>Print less</h3><p>Pipe noisy commands through <span class="mono">trim.py</span>, use quiet flags, run only the relevant test.</p></div>
-    <div class="card"><div class="n">03</div><h3>Write less</h3><p>Terse replies: result first, no filler, no recap. Errors, code and commands stay exact. Three levels: lite, standard, max.</p></div>
-    <div class="card"><div class="n">04</div><h3>Delegate carefully</h3><p>Use subagents only for wide searches and ask for conclusions with file and line, never file dumps.</p></div>
-    <div class="card"><div class="n">05</div><h3>Keep context small</h3><p>Compact or start fresh at task boundaries and keep decisions in <span class="mono">NOTES.md</span>.</p></div>
-    <div class="card" style="background:transparent;border-style:dashed"><div class="n">+</div><h3>Never at the cost of correctness</h3><p>If a shortcut risks a wrong answer, the agent reads more.</p></div>
+  <h3 style="margin:48px 0 6px;font-size:1.4rem">Two ways to install it</h3>
+  <p class="lead" style="font-size:1rem">With npm you can run the installer once with <span class="mono">npx</span>, or install the <span class="mono">thrift</span> command globally.</p>
+  <p style="margin:22px 0 6px"><img src="demo-install.gif" alt="Installing thrift with npx and globally with npm" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line)" loading="lazy"></p>
+  <p class="cap" style="margin:0 0 14px">Simulated terminal. The paths are the ones the installer really writes.</p>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="card"><div class="n">NPX</div><h3>Run it once</h3><p>Runs the installer straight from npm and leaves nothing installed globally. Use <span class="mono">@latest</span> to be sure you get the newest version, so it doubles as the update command. Best when you only want the skill in one agent.</p><pre style="margin-top:12px">npx @yagizefeyavuz/thrift@latest --claude</pre></div>
+    <div class="card"><div class="n">GLOBAL</div><h3>Install the command</h3><p>Puts a <span class="mono">thrift</span> command on your PATH. Install it once, then add the skill to any agent later without downloading again. Update with <span class="mono">npm update -g</span>. Best when you use several agents or machines.</p><pre style="margin-top:12px">npm i -g @yagizefeyavuz/thrift
+thrift --antigravity</pre></div>
   </div>
-</div></section>
-
-<section id="helpers"><div class="wrap">
-  <div class="eyebrow">Optional helpers</div>
-  <h2>Three scripts, Python standard library only</h2>
-  <div class="helpers">
-    <div class="card helper"><h3>trim.py</h3><p>Keeps the head, the tail and error lines of long output, and collapses repeats.</p><pre>make 2&gt;&amp;1 | python trim.py</pre></div>
-    <div class="card helper"><h3>repomap.py</h3><p>A compact tree with line counts and top-level symbols, so the agent can navigate without opening files.</p><pre>python repomap.py . --depth 3</pre></div>
-    <div class="card helper"><h3>tokcount.py</h3><p>A rough token estimate (characters / 4) for files or stdin, to check what you saved.</p><pre>python tokcount.py src/*.py</pre></div>
-  </div>
+  <p style="max-width:70ch;color:var(--mute);margin-top:18px">Either way the installer only copies files: the skill folders, plus the command files for Codex and Gemini CLI. It runs nothing in the background. The skill is Markdown and three small Python scripts, so you can read all of it before you install.</p>
 </div></section>
 
 <section id="install"><div class="wrap">
@@ -223,6 +180,93 @@ thrift --claude</pre></div>
     <div><h4>Uninstall</h4><pre>rm -r ~/.claude/skills/thrift*</pre></div>
   </div>
 </div></section>
+
+<section id="walkthrough" style="padding-top:24px"><div class="wrap">
+  <div class="eyebrow">Step by step</div>
+  <h2>What an agent does differently</h2>
+  <p class="lead">Left: a simulated coding-agent session with thrift loaded. Right: a repo map instead of opening files.</p>
+  <div class="demo">
+    <div>
+      <div class="term" data-term="session" style="--th:290px"><div class="bar2"><i></i><i></i><i></i><span>agent session (simulated)</span><button type="button" data-replay>Replay</button></div><div class="cc"><svg class="crab" viewBox="0 0 11 7" width="44" height="28" shape-rendering="crispEdges" aria-hidden="true" fill="#d97757"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="2" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/></svg><div><b>Claude Code</b><br>Sonnet 5.5<br>~/project</div></div><pre></pre></div>
+      <p class="cap">Illustrative only: the commands and file names are made up to show the habits the skill teaches.</p>
+    </div>
+    <div>
+      <div class="term" data-term="map" style="--th:290px"><div class="bar2"><i></i><i></i><i></i><span>repomap.py</span><button type="button" data-replay>Replay</button></div><pre></pre></div>
+      <p class="cap">Real output of <span class="mono">repomap.py</span> on this repo's <span class="mono">skills</span> folder: 33 tokens, against 1,372 to open all four files.</p>
+    </div>
+  </div>
+  <h3 style="margin:48px 0 6px;font-size:1.25rem">Pick how terse you want it</h3>
+  <p style="max-width:70ch;color:var(--mute)">There are three levels. <b>lite</b> keeps normal grammar and only drops filler. <b>standard</b> is the default and answers in fragments. <b>max</b> is telegraphic. You switch with <span class="mono">/thrift lite</span>, <span class="mono">/thrift standard</span>, <span class="mono">/thrift max</span> or <span class="mono">/thrift off</span>. Whatever the level, error messages, code, commands, paths and numbers stay exactly as they were.</p>
+  <p style="margin:22px 0 6px"><img src="demo-levels.gif" alt="The same answer at lite, standard and max levels" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line)" loading="lazy"></p>
+  <p class="cap" style="margin:0 0 14px">Simulated session. The token numbers are estimates (characters / 4) of the answer text only.</p>
+
+  <h3 style="margin:44px 0 4px;font-size:1.25rem">Shorter replies, exact errors</h3>
+  <p class="lead" style="font-size:1rem">Terse mode cuts the chatter. It never touches error messages, code, commands, paths or numbers.</p>
+  <div class="demo even">
+    <div><div class="term" data-term="verbose" style="--th:200px"><div class="bar2"><i></i><i></i><i></i><span>without thrift</span><button type="button" data-replay>Replay</button></div><pre></pre></div></div>
+    <div><div class="term" data-term="terse" style="--th:200px"><div class="bar2"><i></i><i></i><i></i><span>with thrift (standard)</span><button type="button" data-replay>Replay</button></div><pre></pre></div></div>
+  </div>
+  <p class="cap">One simulated example: about 44 tokens against about 19 (estimated as characters / 4). Safety warnings and destructive actions always get full sentences.</p>
+</div></section>
+
+
+<section id="rules"><div class="wrap">
+  <div class="eyebrow">The skill</div>
+  <h2>Five rules, each stops a wasteful habit</h2>
+  <p class="lead">The whole skill is one short <span class="mono">SKILL.md</span>, so it costs few tokens itself.</p>
+  <div class="grid">
+    <div class="card"><div class="n">01</div><h3>Read less</h3><p>Search first, read line ranges instead of whole files, never re-read what is in context, skip <span class="mono">node_modules</span> and lockfiles.</p></div>
+    <div class="card"><div class="n">02</div><h3>Print less</h3><p>Pipe noisy commands through <span class="mono">trim.py</span>, use quiet flags, run only the relevant test.</p></div>
+    <div class="card"><div class="n">03</div><h3>Write less</h3><p>Terse replies: result first, no filler, no recap. Errors, code and commands stay exact. Three levels: lite, standard, max.</p></div>
+    <div class="card"><div class="n">04</div><h3>Delegate carefully</h3><p>Use subagents only for wide searches and ask for conclusions with file and line, never file dumps.</p></div>
+    <div class="card"><div class="n">05</div><h3>Keep context small</h3><p>Compact or start fresh at task boundaries and keep decisions in <span class="mono">NOTES.md</span>.</p></div>
+    <div class="card" style="background:transparent;border-style:dashed"><div class="n">+</div><h3>Never at the cost of correctness</h3><p>If a shortcut risks a wrong answer, the agent reads more.</p></div>
+  </div>
+
+  <div style="max-width:70ch;margin-top:36px;color:var(--mute)">
+    <h3 style="color:var(--ink);font-size:1.15rem;margin:0 0 6px">Why these five</h3>
+    <p style="margin-bottom:14px"><b style="color:var(--ink)">Read less.</b> Most wasted context is files the agent opened to look around. A search or a repo map finds the right lines first, and reading a range of 30 lines costs a fraction of the whole file. A file that is already in context does not need a second read unless it changed.</p>
+    <p style="margin-bottom:14px"><b style="color:var(--ink)">Print less.</b> Build and test logs are the largest single source of tokens, and nearly all of it is repeated progress lines. The helper keeps the head, the tail and the error-looking lines, and says how many lines it left out. Running one test instead of the whole suite saves more than any filter.</p>
+    <p style="margin-bottom:14px"><b style="color:var(--ink)">Write less.</b> Replies are billed too, and a recap of a diff the user can already see adds nothing. Terse mode cuts the filler and keeps the facts. It never shortens an error message, code or a command, and it drops back to full sentences for security warnings and destructive actions.</p>
+    <p style="margin-bottom:14px"><b style="color:var(--ink)">Delegate carefully.</b> A subagent starts with an empty context, so it can search wide without filling yours, but only if it returns a conclusion with file and line, not the files themselves. For a few tool calls it is not worth spawning one.</p>
+    <p><b style="color:var(--ink)">Keep context small.</b> Long sessions drag every old tool result into every new request. Compacting or starting fresh at a task boundary, with a few lines of notes in <span class="mono">NOTES.md</span>, keeps the useful part and drops the rest. The skill also says so out loud, in one line, without being asked.</p>
+  </div>
+</div></section>
+
+
+<section id="helpers"><div class="wrap">
+  <div class="eyebrow">Optional helpers</div>
+  <h2>Three scripts, Python standard library only</h2>
+  <div class="helpers">
+    <div class="card helper"><h3>trim.py</h3><p>Keeps the head, the tail and error lines of long output, and collapses repeats.</p><pre>make 2&gt;&amp;1 | python trim.py</pre></div>
+    <div class="card helper"><h3>repomap.py</h3><p>A compact tree with line counts and top-level symbols, so the agent can navigate without opening files.</p><pre>python repomap.py . --depth 3</pre></div>
+    <div class="card helper"><h3>tokcount.py</h3><p>A rough token estimate (characters / 4) for files or stdin, to check what you saved.</p><pre>python tokcount.py src/*.py</pre></div>
+  </div>
+
+  <div style="max-width:70ch;margin-top:30px;color:var(--mute)">
+    <p style="margin-bottom:12px"><span class="mono" style="color:var(--ink)">trim.py</span> keeps the first 20 lines, the last 20 and up to 40 lines that look like errors or warnings, collapses repeated lines into a count, and prints a marker for every gap. The numbers are options (<span class="mono">-n</span>, <span class="mono">-t</span>, <span class="mono">-e</span>).</p>
+    <p style="margin-bottom:12px"><span class="mono" style="color:var(--ink)">repomap.py</span> prints the folder tree with line counts and the names of top-level functions and classes, and skips <span class="mono">node_modules</span>, <span class="mono">.git</span>, build folders and virtual environments.</p>
+    <p><span class="mono" style="color:var(--ink)">tokcount.py</span> divides characters by four. It is an estimate, not a tokenizer, so use it to compare two options and not to bill anyone.</p>
+  </div>
+</div></section>
+
+
+<section id="savings" style="padding-top:24px"><div class="wrap">
+  <div class="save">
+    <div>
+      <div class="eyebrow">Measured on a sample log</div>
+      <div class="num">34,586 → 301</div>
+      <p class="lead" style="margin-top:10px;font-size:1rem">tokens for a 5,001-line build log with one error line, passed through <span class="mono">trim.py</span>.</p>
+    </div>
+    <div class="bar" aria-label="Token comparison">
+      <p>Raw log</p><div class="raw"></div>
+      <p>With trim.py (the error line is kept)</p><div class="cut"></div>
+      <p class="note">Synthetic input, token counts are estimates (characters / 4). Real projects vary. The reading and writing rules are not measured here.</p>
+    </div>
+  </div>
+</div></section>
+
+
 </main>
 
 <footer><div class="wrap">
