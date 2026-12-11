@@ -5,10 +5,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const home = os.homedir();
 const targets = {
-  '--claude': path.join(os.homedir(), '.claude/skills/thrift'),
-  '--antigravity': path.join(os.homedir(), '.gemini/antigravity/skills/thrift'),
-  '--project': path.join(process.cwd(), '.agent/skills/thrift'),
+  '--claude': { skill: path.join(home, '.claude/skills/thrift'), cmds: ['claude', path.join(home, '.claude/commands')] },
+  '--antigravity': { skill: path.join(home, '.gemini/antigravity/skills/thrift'), cmds: ['antigravity', path.join(home, '.gemini/antigravity/global_workflows')] },
+  '--project': { skill: path.join(process.cwd(), '.agent/skills/thrift'), cmds: ['antigravity', path.join(process.cwd(), '.agent/workflows')] },
 };
 const flag = process.argv[2];
 
@@ -17,8 +18,11 @@ if (flag === '--agents-md') {
   fs.appendFileSync('AGENTS.md', snip);
   console.log('Appended to ./AGENTS.md');
 } else if (targets[flag]) {
-  fs.cpSync(path.join(root, 'skills/thrift'), targets[flag], { recursive: true });
-  console.log(`Installed thrift to ${targets[flag]}`);
+  const t = targets[flag];
+  fs.cpSync(path.join(root, 'skills/thrift'), t.skill, { recursive: true });
+  console.log(`Installed thrift to ${t.skill}`);
+  fs.cpSync(path.join(root, 'commands', t.cmds[0]), t.cmds[1], { recursive: true });
+  console.log(`Installed commands to ${t.cmds[1]}: /thrift, /thrift-map, /thrift-count`);
 } else {
   console.log('Usage: npx @yagizefeyavuz/thrift --claude | --antigravity | --project | --agents-md');
   process.exit(flag ? 1 : 0);

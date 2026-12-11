@@ -5,7 +5,7 @@
   "type": "module",
   "license": "MIT",
   "bin": { "thrift": "bin/thrift.js" },
-  "files": ["bin/", "skills/", "adapters/", "install.sh", "README.md", "LICENSE"],
+  "files": ["bin/", "skills/", "commands/", "adapters/", "install.sh", "README.md", "LICENSE"],
   "keywords": ["agent-skill", "claude-code", "antigravity", "tokens", "ai-agent"],
   "repository": { "type": "git", "url": "git+https://github.com/YagizEfeYavuz/thrift.git" },
   "publishConfig": { "access": "public" }

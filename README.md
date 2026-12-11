@@ -35,6 +35,17 @@ git clone https://github.com/YagizEfeYavuz/thrift && cd thrift
 ```
 Verify the Antigravity/other-agent skill paths against your version's docs. Paths differ between releases.
 
+## Slash commands
+The installer also adds three commands (Claude Code `commands/`, Antigravity workflows):
+
+| Command | What it does |
+|---|---|
+| `/thrift [lite\|standard\|max\|off\|status]` | Set the reply level for the session |
+| `/thrift-map [path]` | Compact repo map instead of opening files |
+| `/thrift-count <files>` | Rough token estimate (chars/4) |
+
+Antigravity's global workflows folder (`~/.gemini/antigravity/global_workflows`) is not verified against every release. If `/thrift` does not show up, use `./install.sh --project` and check your version's docs.
+
 ## Test
 ```bash
 pip install pytest && pytest tests/
