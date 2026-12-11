@@ -14,6 +14,10 @@ On a synthetic 5k-line log, `trim.py` cut ~34.5k tokens to ~300. See [examples/b
 
 ## Install
 ```bash
+npx @yagizefeyavuz/thrift --claude   # or --antigravity | --project | --agents-md
+```
+Or from source:
+```bash
 git clone https://github.com/YagizEfeYavuz/thrift && cd thrift
 ./install.sh --claude        # ~/.claude/skills/thrift
 ./install.sh --antigravity   # ~/.gemini/antigravity/skills/thrift
