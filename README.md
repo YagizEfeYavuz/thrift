@@ -1,5 +1,12 @@
 # thrift
 
+[![npm](https://img.shields.io/npm/v/@yagizefeyavuz/thrift?color=2f5bea)](https://www.npmjs.com/package/@yagizefeyavuz/thrift)
+[![license](https://img.shields.io/github/license/YagizEfeYavuz/thrift?color=1f7a4d)](LICENSE)
+[![tests](https://github.com/YagizEfeYavuz/thrift/actions/workflows/test.yml/badge.svg)](https://github.com/YagizEfeYavuz/thrift/actions)
+[![site](https://img.shields.io/badge/site-live-1c1b17)](https://yagizefeyavuz.github.io/thrift/)
+
+<p align="center"><img src="docs/demo.svg" alt="Terminal demo: installing thrift and trimming a log from 34586 to 301 tokens" width="760"></p>
+
 An agent skill that makes AI coding agents (Claude Code, Antigravity, Codex, Gemini CLI, anything that reads `SKILL.md` or `AGENTS.md`) spend fewer tokens.
 
 It teaches five habits: **read less, print less, write less, delegate carefully, keep context small.** It also ships three dependency-free Python helpers.
