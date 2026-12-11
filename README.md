@@ -7,6 +7,9 @@
 
 <p align="center"><img src="docs/demo.svg" alt="Terminal demo: installing thrift and trimming a log from 34586 to 301 tokens" width="760"></p>
 
+<p align="center"><img src="docs/demo-compare.gif" alt="Simulated Claude Code session, without thrift versus with thrift: about 52,200 versus 878 tokens of context" width="900"></p>
+<p align="center"><sub>Simulated session on synthetic data. Regenerate with <code>python tools/make_demo_gif.py</code>.</sub></p>
+
 An agent skill that makes AI coding agents (Claude Code, Antigravity, Codex, Gemini CLI, anything that reads `SKILL.md` or `AGENTS.md`) spend fewer tokens.
 
 It teaches five habits: **read less, print less, write less, delegate carefully, keep context small.** Chat replies get terse (`lite`, `standard` or `max`), but error messages, code, commands, paths and numbers stay verbatim, and safety warnings or destructive actions always get full sentences. It also ships three dependency-free Python helpers.
